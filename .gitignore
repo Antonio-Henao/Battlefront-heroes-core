@@ -1,0 +1,96 @@
+# ==============================================================================
+# 1. ZERO COPYRIGHTED MATERIAL / ORIGINAL CLIENT ASSETS
+# ==============================================================================
+# Ignore everything the user places in client_assets/ except .gitkeep
+client_assets/*
+!client_assets/.gitkeep
+
+# Original game binaries, packages, decompiled ActionScript, and media anywhere
+*.swf
+*.swc
+*.ane
+*.air
+*.apk
+*.ipa
+*.exe
+*.dll
+*.so
+*.dylib
+*.pkg
+*.cfg
+*.as
+*.abc
+*.pcode
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.bmp
+*.ico
+*.psd
+*.svg
+*.mp3
+*.wav
+*.ogg
+*.aac
+*.mp4
+*.flv
+*.ttf
+*.otf
+*.woff
+*.woff2
+
+# Legacy or temporary extraction/decompilation directories
+assets/
+assets_xml/
+swf_patches/
+decompiled*/
+air_sdk*/
+
+# ==============================================================================
+# 2. SECRETS, LOCAL CONFIGURATION, AND SECURITY
+# ==============================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.jks
+secrets/
+
+# ==============================================================================
+# 3. LOCAL USER DATA, SAVES, DATABASES, AND LOGS
+# ==============================================================================
+data/*
+!data/.gitkeep
+save.json
+save.json.tmp
+*.sqlite
+*.sqlite3
+*.db
+*.sql
+backups/
+crash_reports/
+qa_screenshots/
+*.log
+*.bak
+*.tmp
+
+# ==============================================================================
+# 4. PYTHON / NODE / OS / IDE ARTIFACTS
+# ==============================================================================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+graphify-out/
+.agents/
