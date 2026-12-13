@@ -132,5 +132,5 @@ fi
 echo "[INFO] Launching Adobe AIR client via Wine..."
 (
   cd "$CLIENT_ASSETS_DIR"
-  wine "$AIR_ADL_PATH" -profile desktop "$APP_XML" .
+  wine "$AIR_ADL_PATH" -profile mobileDevice "$APP_XML" .
 )

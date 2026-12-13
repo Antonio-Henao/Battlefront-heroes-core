@@ -88,7 +88,7 @@ timeout /t 2 /nobreak >nul
 
 echo [INFO] Launching Adobe AIR client...
 pushd "%CLIENT_ASSETS_DIR%"
-"%AIR_ADL_PATH%" -profile desktop "%APP_XML%" .
+"%AIR_ADL_PATH%" -profile mobileDevice "%APP_XML%" .
 popd
 
 echo [INFO] Stopping local RPC server...

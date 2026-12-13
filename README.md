@@ -62,7 +62,16 @@ Key variables in `.env`:
 
 ### 3. Provide your own client assets
 
-Place your legally obtained game files inside `./client_assets/` (for example, `xml.pkg`, `xml.cfg`, and the client's `META-INF/` and runtime files).
+If you have your own original `.apk` file, you can extract it directly into `./client_assets/` in one command:
+
+```bash
+python3 scripts/setup_from_apk.py /path/to/game.apk
+```
+
+- Pass `--strip-extensions` if your `.apk`'s `META-INF/AIR/application.xml` declares Android native extensions that prevent `adl.exe` from launching on PC.
+- This prepares the base `./client_assets/` structure (including `META-INF/AIR/extensions/` when present) and writes `server_url.txt` pointing to `http://127.0.0.1:8080`. Note that an untouched original `.apk` may not read `server_url.txt` and could still require redirecting the server endpoint in `xml.cfg` or the `.swf` (to be verified against a clean `.apk`).
+
+Alternatively, place your legally obtained game files manually inside `./client_assets/` (`xml.pkg`, `xml.cfg`, `META-INF/AIR/application.xml`, and runtime files).
 
 > Everything inside `client_assets/` and `data/` (except `.gitkeep`) is strictly ignored by `.gitignore` so copyrighted assets and personal saves are never committed.
 
@@ -111,7 +120,7 @@ battlefront-heroes-core/
 ├── rpc_codec.py          # CLI entry point for the local RPC server
 ├── game_data.py          # Runtime XML loader for user-supplied xml.pkg/xml.cfg
 ├── server/               # Clean-room Python emulator modules
-├── scripts/              # Local launchers (Linux/Windows) and QA script
+├── scripts/              # Local launchers (Linux/Windows), APK extractor, and QA script
 ├── tests/                # End-to-end RPC protocol tests and chaos fuzzer
 ├── client_assets/        # Empty placeholder for user-supplied client files
 └── data/                 # Empty placeholder for local JSON saves and backups
