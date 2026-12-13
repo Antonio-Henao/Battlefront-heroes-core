@@ -2,6 +2,7 @@
 
 An open-source, community-driven local server emulator for **Battlefront Heroes** (`v1.0.64`), built strictly for **video game preservation, interoperability research, and educational purposes**.
 
+[![CI](https://github.com/Antonio-Henao/Battlefront-heroes-core/actions/workflows/ci.yml/badge.svg)](https://github.com/Antonio-Henao/Battlefront-heroes-core/actions/workflows/ci.yml)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-lightgrey.svg)](#prerequisites)
@@ -111,10 +112,20 @@ For an extended fuzzing run (5,000 steps):
 
 ---
 
+## Troubleshooting
+
+- **Windows commands:** Use `python` instead of `python3`, and `copy .env.example .env` in Command Prompt (CMD) instead of `cp`.
+- **`AIR_ADL_PATH` not found:** Verify that `AIR_ADL_PATH` in `.env` points directly to the `adl.exe` executable inside your Adobe AIR SDK (`.../bin/adl.exe`).
+- **`Not supported native extensions profile` / mobile extension errors:** Re-run `setup_from_apk.py` with `--strip-extensions` to remove the `<extensions>` block from `META-INF/AIR/application.xml`.
+- **Client won't launch on Linux:** Make sure `wine` is installed and available in your `PATH` (or use `./scripts/play.sh --server-only` to run only the RPC server).
+
+---
+
 ## Project Structure
 
 ```text
 battlefront-heroes-core/
+├── .github/workflows/ci.yml  # Cross-platform GitHub Actions CI (Ubuntu/Windows)
 ├── .env.example          # Sample local configuration (no secrets)
 ├── .gitignore            # Blocks assets, binaries, .as, .env, saves, and logs
 ├── CONTRIBUTING.md       # Contribution and clean-room rules

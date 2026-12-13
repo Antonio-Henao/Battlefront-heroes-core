@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Syntax check (py_compile)
+        run: >-
+          python -c "import glob, py_compile;
+          files = ['rpc_codec.py', 'game_data.py'] + sorted(glob.glob('server/*.py')) + sorted(glob.glob('scripts/*.py')) + sorted(glob.glob('tests/*.py'));
+          [py_compile.compile(f, doraise=True) for f in files];
+          print(f'Compiled {len(files)} Python files OK')"
+
+      - name: APK extractor unit tests
+        run: python tests/test_setup_from_apk.py -v
+
+      - name: End-to-end RPC protocol tests
+        run: python tests/test_rpc_server.py
+
+      - name: Stateful chaos fuzzer
+        run: python tests/qa_fuzzer.py --steps 1500 --seed 20260416
