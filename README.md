@@ -62,16 +62,19 @@ Key variables in `.env`:
 
 ### 3. Provide your own client assets
 
-If you have your own original `.apk` file, you can extract it directly into `./client_assets/` in one command:
+If you have your own original `.apk` file, extract and locally patch it into `./client_assets/` in one command:
 
 ```bash
 python3 scripts/setup_from_apk.py /path/to/game.apk
 ```
 
-- Pass `--strip-extensions` if your `.apk`'s `META-INF/AIR/application.xml` declares Android native extensions that prevent `adl.exe` from launching on PC.
-- This prepares the base `./client_assets/` structure (including `META-INF/AIR/extensions/` when present) and writes `server_url.txt` pointing to `http://127.0.0.1:8080`. Note that an untouched original `.apk` may not read `server_url.txt` and could still require redirecting the server endpoint in `xml.cfg` or the `.swf` (to be verified against a clean `.apk`).
+What this does locally on your own files (zero copyrighted assets are bundled in the repo):
+- Extracts the AIR client layout (including `META-INF/AIR/extensions/`, `xml.pkg`, `xml.cfg`, and runtime files) into `./client_assets/`.
+- Redirects the client's server endpoints inside `gosucc_android.swb` and `gosucc_loader_android.swf` to `http://127.0.0.1:8080` (override with `--url`) and writes `server_url.txt`.
+- Patches `Page_login.getDeviceId()` to return a local device ID so the client connects straight to the local emulator without requiring Facebook or Google+ sign-in.
+- Optional flags: `--strip-extensions` (removes `<extensions>` from `application.xml` if needed) and `--no-patch` (extract only).
 
-Alternatively, place your legally obtained game files manually inside `./client_assets/` (`xml.pkg`, `xml.cfg`, `META-INF/AIR/application.xml`, and runtime files).
+Alternatively, place your legally obtained game files manually inside `./client_assets/`.
 
 > Everything inside `client_assets/` and `data/` (except `.gitkeep`) is strictly ignored by `.gitignore` so copyrighted assets and personal saves are never committed.
 
